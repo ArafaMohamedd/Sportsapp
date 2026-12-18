@@ -3,11 +3,14 @@ import 'package:final_project/model/data/leagues_data.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+// Read at build time: flutter run --dart-define=ALLSPORTS_API_KEY_LEAGUES=your_key
+const _apiKey = String.fromEnvironment('ALLSPORTS_API_KEY_LEAGUES');
+
 class LeaguesRepo {
   Future<Leagues?> getAllLeagues(int countryId) async {
     try {
       var response = await http.get(Uri.parse(
-          "https://apiv2.allsportsapi.com/football/?met=Leagues&countryId=$countryId&APIkey=9819e7462cfeeb44124fd5f716823bdf526bfc2f97353aa89ec3ff0441895eb3"));
+          "https://apiv2.allsportsapi.com/football/?met=Leagues&countryId=$countryId&APIkey=$_apiKey"));
       var decodedResponse = jsonDecode(response.body);
       if (response.statusCode == 200) {
         Leagues leagues = Leagues.fromJson(decodedResponse);
